@@ -1,156 +1,377 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Справка — Конструктор РПД</title>
-    <style>
-      :root {
-        --primary: #29363d;
-        --accent: #1976d2;
-        --bg: #f2f3f7;
-        --border: rgba(0, 0, 0, 0.12);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-        color: var(--primary);
-        background: var(--bg);
-        line-height: 1.6;
-      }
-      .layout {
-        display: flex;
-        max-width: 1100px;
-        margin: 0 auto;
-        gap: 32px;
-        padding: 32px 24px;
-      }
-      nav {
-        flex: 0 0 220px;
-        position: sticky;
-        top: 32px;
-        align-self: flex-start;
-      }
-      nav a {
-        display: block;
-        padding: 6px 10px;
-        color: var(--primary);
-        text-decoration: none;
-        border-radius: 6px;
-        font-size: 14px;
-      }
-      nav a:hover {
-        background: #e3e6ef;
-      }
-      main {
-        flex: 1 1 auto;
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 32px 40px;
-      }
-      h1 {
-        margin-top: 0;
-      }
-      h2 {
-        margin-top: 40px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border);
-      }
-      code {
-        background: #f0f1f5;
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-size: 0.9em;
-      }
-      .lead {
-        font-size: 18px;
-        color: #555;
-      }
-      footer {
-        text-align: center;
-        color: #888;
-        font-size: 13px;
-        padding: 24px;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="layout">
-      <nav>
-        <strong style="display: block; padding: 6px 10px">Справка</strong>
-        <a href="#intro">Введение</a>
-        <a href="#roles">Роли</a>
-        <a href="#complects">Комплекты РПД</a>
-        <a href="#templates">Шаблоны</a>
-        <a href="#competencies">Компетенции</a>
-        <a href="#faq">Частые вопросы</a>
-      </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Документация РОП — Конструктор РПД</title>
+  <link rel="stylesheet" href="css/documentation.css" />
 
-      <main>
-        <h1>Конструктор РПД — документация</h1>
-        <p class="lead">
-          Руководство пользователя по работе с системой формирования рабочих
-          программ дисциплин.
-        </p>
+</head>
+<body>
+<div class="wrapper">
 
-        <h2 id="intro">Введение</h2>
-        <p>
-          «Конструктор РПД» — это веб-приложение для создания, согласования и
-          выгрузки рабочих программ дисциплин. Документация открывается из
-          сайдбара по ссылке <code>Документация</code> и доступна на всех
-          страницах приложения.
-        </p>
+  <!-- ====== БОКОВОЙ ПУТЕВОДИТЕЛЬ (СВОРАЧИВАЕМЫЙ) ====== -->
+  <aside class="sidebar">
+    <h3>Содержание</h3>
+    <nav>
 
-        <h2 id="roles">Роли</h2>
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>1. Начало работы</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch1-1">Обзор системы</a>
+          <a href="#ch1-2">Особенности системы</a>
+          <a href="#ch1-3">Открытие документации</a>
+          <a href="#ch1-4">Скрыть/открыть панель</a>
+          <a href="#ch1-5">Смена роли</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>2. Управление комплектами РПД</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch2-1">Создание комплекта</a>
+          <a href="#ch2-2">Просмотр списка комплектов</a>
+          <a href="#ch2-3">Обновление комплекта</a>
+          <a href="#ch2-4">Удаление комплекта</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>3. Работа с РПД</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch3-1">Открытие РПД</a>
+          <a href="#ch3-2">Редактирование текста и полей</a>
+          <a href="#ch3-3">Заполнение списков литературы</a>
+          <a href="#ch3-4">Таблица "Содержание дисциплины"</a>
+          <a href="#ch3-5">Комментарии</a>
+          <a href="#ch3-6">Формирование и скачивание</a>
+          <a href="#ch3-7">Импорт / История изменений</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>4. Преподаватели и отправка</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch4-1">Назначение преподавателя и отправка шаблона</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>5. Дополнительные возможности</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch5-1">Поиск, фильтры, колонки</a>
+          <a href="#ch5-2">Полноэкранный режим</a>
+          <a href="#ch5-3">Добавление содержания РПД</a>
+          <a href="#ch5-4">Формирование ФОС</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-header" onclick="toggleNavSection(this)">
+          <span class="arrow open">▶</span>
+          <span>6. Компетенции</span>
+        </div>
+        <div class="nav-sub open">
+          <a href="#ch6-1">Просмотр компетенций</a>
+          <a href="#ch6-2">Загрузка компетенций</a>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <h1>Конструктор РПД</h1>
+    <div class="subhead">Документация для руководителя образовательной программы (РОП)</div>
+
+    <section class="chapter" id="ch1">
+      <div class="chapter-header">
+        <h2>1. Начало работы</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch1-1">
+        <h3>Обзор системы</h3>
+        <p><strong>"Конструктор РПД"</strong> – веб-приложение для работы с рабочими программами дисциплин (РПД). Оно автоматизирует рутинные задачи по созданию и обновлению рабочих программ, уменьшая количество ошибок и позволяя сосредоточиться на содержательной части. Система интегрирована с учебными планами 1С:Университет и библиотечной системой, что исключает ручной перенос данных.</p>
+        <p><strong>С помощью системы вы можете:</strong></p>
         <ul>
-          <li>
-            <strong>РОП / Администратор</strong> — создание комплектов,
-            управление шаблонами, компетенциями и пользователями.
-          </li>
-          <li>
-            <strong>Преподаватель</strong> — заполнение шаблонов РПД по
-            закреплённым дисциплинам.
-          </li>
+          <li>Создавать комплекты РПД.</li>
+          <li>Редактировать содержание дисциплин (текст, таблицы, списки литературы).</li>
+          <li>Назначать преподавателей и отправлять им шаблоны на заполнение.</li>
+          <li>Формировать и скачивать готовые РПД в форматах PDF и Word.</li>
+          <li>Формировать ФОС (Фонды оценочных средств) по компетенциям.</li>
+          <li>Обновлять комплекты при изменении учебных планов.</li>
         </ul>
+        <p><strong>Основные роли пользователей:</strong></p>
+        <ul>
+          <li><strong>РОП</strong> – создаёт комплекты, обновляет данные, назначает преподавателей, выгружает документы.</li>
+          <li><strong>Преподаватель</strong> – заполняет содержание РПД, работает с ФОС, импортирует данные.</li>
+          <li><strong>Проверяющий</strong> – проверяет РПД, оставляет комментарии, меняет статусы, утверждает.</li>
+          <li><strong>Администратор</strong> – управляет пользователями и настройками системы.</li>
+        </ul>
+      </div>
 
-        <h2 id="complects">Комплекты РПД</h2>
-        <p>
-          Раздел <em>«Создание комплекта»</em> позволяет сформировать новый
-          комплект рабочих программ, а <em>«Список комплектов»</em> — открыть
-          ранее созданные комплекты для просмотра и редактирования.
-        </p>
+      <div class="sub-chapter" id="ch1-2">
+        <h3>Особенности системы</h3>
+        <ul>
+          <li>Данные, полученные из 1С (название, часы, семестр, кафедра), <strong>не редактируются</strong> преподавателем вручную (разграничение прав доступа).</li>
+          <li>Данные из РПД других лет могут быть импортированы (перенесены) в иную рабочую программу дисциплины.</li>
+        </ul>
+      </div>
 
-        <h2 id="templates">Шаблоны</h2>
-        <p>
-          Преподаватели работают с шаблонами РПД через раздел
-          <em>«Список шаблонов»</em>. Каждый шаблон содержит разделы программы,
-          которые заполняются и сохраняются автоматически.
-        </p>
+      <div class="sub-chapter" id="ch1-3">
+        <h3>Открытие документации</h3>
+        <p>В левой боковой панели нажмите <strong>"Документация"</strong>.</p>
+      </div>
 
-        <h2 id="competencies">Компетенции</h2>
-        <p>
-          Раздел <em>«Список компетенций»</em> содержит планируемые результаты
-          обучения, которые привязываются к дисциплинам при формировании РПД.
-        </p>
+      <div class="sub-chapter" id="ch1-4">
+        <h3>Скрыть/открыть панель</h3>
+        <p>Нажмите на три горизонтальные черты (☰) в верхнем левом углу страницы.</p>
+      </div>
 
-        <h2 id="faq">Частые вопросы</h2>
-        <p>
-          <strong>Как выгрузить РПД в Word?</strong> — Выгрузка доступна со
-          страницы комплекта; документ формируется в формате <code>.docx</code>.
-        </p>
-        <p>
-          <strong>Не сохраняются изменения.</strong> — Проверьте подключение к
-          сети и обновите страницу; данные сохраняются автоматически при
-          переходе между разделами.
-        </p>
+      <div class="sub-chapter" id="ch1-5">
+        <h3>Смена роли</h3>
+        <p>Наведите на значок профиля в правом верхнем углу, нажмите на него и переключите роль.</p>
+        <div class="note"><em>Важное примечание:</em> функция настройки учётной записи будет доступна позже (в разработке).</div>
+      </div>
+    </section>
 
-        <footer>Конструктор РПД · внутренняя документация</footer>
-      </main>
+    <section class="chapter" id="ch2">
+      <div class="chapter-header">
+        <h2>2. Управление комплектами РПД</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch2-1">
+        <h3>Создание комплекта</h3>
+        <p>Нажмите <strong>"Создание комплекта"</strong> в левой боковой панели. Последовательно заполняйте поля из выпадающих списков. После заполнения нажмите <strong>"Продолжить"</strong> (рисунок 1).</p>
+        <div class="figure">
+          <img src="media/image1.png" alt="Форма создания комплекта" />
+          <div class="figcaption">Рисунок 1. Форма создания нового комплекта РПД</div>
+        </div>
+        <p>Обнаружив ошибку, нажмите <strong>"Назад"</strong>, чтобы внести исправления. Завершите создание кнопкой <strong>"Создать комплект"</strong>.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch2-2">
+        <h3>Просмотр списка комплектов</h3>
+        <p>Нажмите <strong>"Список комплектов"</strong> в левой боковой панели.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch2-3">
+        <h3>Обновление комплекта</h3>
+        <p>Перейдите во вкладку "Список комплектов". Выберите профиль (галочка слева). Нажмите <strong>"Обновить комплект"</strong>, загрузите учебный план из 1С, отметьте нужные изменения галочками и примените.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch2-4">
+        <h3>Удаление комплекта</h3>
+        <p>В "Списке комплектов" выберите нужные профили и нажмите <strong>"Удалить"</strong>.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <div class="chapter-header">
+        <h2>3. Работа с РПД</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch3-1">
+        <h3>Открытие РПД</h3>
+        <p>Перейдите в "Список комплектов" и нажмите на нужный комплект. Найдите дисциплину, нажмите <strong>"Создать"</strong> в колонке "Действие", затем нажмите на троеточие, выберите <strong>"Открыть"</strong>.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch3-2">
+        <h3>Редактирование текста и полей</h3>
+        <p><strong>Текст:</strong> выберите раздел (например, "Цели и задачи") в левой панели. Нажмите <strong>"Редактировать"</strong> для ручного ввода. Для загрузки из шаблона используйте троеточие в правом нижнем углу (рисунок 2).</p>
+        <div class="figure">
+          <img src="media/image2.png" alt="Редактирование текста" />
+          <div class="figcaption">Рисунок 2. Инструкция по редактированию текста</div>
+        </div>
+        <p><strong>Поля:</strong> выберите раздел с подчёркнутыми полями (например, "Место дисциплины"). Если это список – выберите значение, иначе введите вручную (рисунок 3).</p>
+        <div class="figure">
+          <img src="media/image3.png" alt="Редактирование полей" />
+          <div class="figcaption">Рисунок 3. Инструкция по редактированию полей</div>
+        </div>
+        <p>Не забывайте сохранять изменения кнопкой <strong>"Сохранить изменения"</strong>.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch3-3">
+        <h3>Заполнение списков литературы</h3>
+        <p>Перейдите в раздел "Ресурсное обеспечение". Заполнить можно двумя способами:</p>
+        <ol>
+          <li>Ввести текст вручную и нажать <strong>"Добавить книгу"</strong>.</li>
+          <li>Нажать <strong>"Найти книги в библиотечной системе"</strong>, ввести ключевые слова, нажать Enter или лупу (рисунок 4). Выберите книги галочкой и нажмите <strong>"Добавить в список"</strong>.</li>
+        </ol>
+        <div class="figure">
+          <img src="media/image4.png" alt="Поиск книг" />
+          <div class="figcaption">Рисунок 4. Поиск книги в библиотечной системе</div>
+        </div>
+      </div>
+
+      <div class="sub-chapter" id="ch3-4">
+        <h3>Таблица "Содержание дисциплины"</h3>
+        <p>Зайдите в раздел "Содержание дисциплины". Редактируйте вручную или загрузите шаблон (троеточие внизу таблицы).</p>
+        <div class="note"><strong>Важно:</strong> вторая ("Всего (академ. часы)") и шестая ("Всего часов контактной работы") колонки изменяются автоматически.</div>
+        <p>Часы можно вводить с клавиатуры или регулировать стрелками. Названия разделов вводите в ячейки. Добавляйте строки кнопкой <strong>"Добавить строку"</strong>. После завершения нажмите <strong>"Сохранить изменения"</strong> (рисунок 5).</p>
+        <div class="figure">
+          <img src="media/image5.png" alt="Таблица содержания" />
+          <div class="figcaption">Рисунок 5. Редактирование таблицы "Содержание дисциплины"</div>
+        </div>
+      </div>
+
+      <div class="sub-chapter" id="ch3-5">
+        <h3>Комментарии</h3>
+        <p>Откройте нужный раздел. Правее названия нажмите на оранжевую иконку с "+", напишите текст и сохраните комментарий.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch3-6">
+        <h3>Формирование и скачивание</h3>
+        <p>Нажмите <strong>"Сформировать документ"</strong> в левой панели, затем скачайте в формате PDF или Word.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch3-7">
+        <h3>Импорт / История изменений</h3>
+        <p><strong>Импорт:</strong> в комплекте РПД в колонке "Действие" выберите <strong>"Импортировать"</strong> и следуйте подсказкам.</p>
+        <p><strong>История:</strong> выберите <strong>"История шаблона"</strong> в той же колонке, чтобы просмотреть все изменения.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <div class="chapter-header">
+        <h2>4. Преподаватели и отправка</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch4-1">
+        <h3>Назначение преподавателя и отправка шаблона</h3>
+        <p>Зайдите в комплект РПД. В колонке <strong>"Преподаватель"</strong> выберите или найдите преподавателя (рисунок 6). Для добавления нескольких – встаньте курсором на поле или начните вводить ФИО. Затем в колонке "Действие" выберите <strong>"Отправить преподавателям(-ю)"</strong>.</p>
+        <div class="figure">
+          <img src="media/image6.png" alt="Назначение преподавателей" />
+          <div class="figcaption">Рисунок 6. Назначение преподавателей</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch5">
+      <div class="chapter-header">
+        <h2>5. Дополнительные возможности</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch5-1">
+        <h3>Поиск, фильтры, колонки</h3>
+        <p><strong>Поиск:</strong> в верхней правой части списка дисциплин нажмите на значок лупы (рисунок 7).</p>
+        <div class="figure">
+          <img src="media/image7.png" alt="Поиск" />
+          <div class="figcaption">Рисунок 7. Значок поиска</div>
+        </div>
+        <p><strong>Фильтры:</strong> нажмите на вертикальное троеточие в заголовке колонки и выберите фильтр. Показать/скрыть фильтры можно по значку фильтра правее поиска (рисунок 8).</p>
+        <div class="figure">
+          <img src="media/image8.png" alt="Фильтры" />
+          <div class="figcaption">Рисунок 8. Значок фильтра</div>
+        </div>
+        <p><strong>Колонки:</strong> нажмите на три жирные вертикальные черты (третий значок слева) для настройки видимости колонок (рисунок 9).</p>
+        <div class="figure">
+          <img src="media/image9.png" alt="Колонки" />
+          <div class="figcaption">Рисунок 9. Значок "показать/скрыть колонки"</div>
+        </div>
+      </div>
+
+      <div class="sub-chapter" id="ch5-2">
+        <h3>Полноэкранный режим</h3>
+        <p>Нажмите на значок полноэкранного режима (пятый значок слева) (рисунок 10).</p>
+        <div class="figure">
+          <img src="media/image10.png" alt="Полноэкранный режим" />
+          <div class="figcaption">Рисунок 10. Значок входа в полноэкранный режим</div>
+        </div>
+      </div>
+
+      <div class="sub-chapter" id="ch5-3">
+        <h3>Добавление содержания РПД <span class="badge-dev">в разработке</span></h3>
+        <p>Перейдите в "Список комплектов" и нажмите <strong>"Добавить содержание РПД"</strong>.</p>
+      </div>
+
+      <div class="sub-chapter" id="ch5-4">
+        <h3>Формирование ФОС</h3>
+        <p>Зайдите в комплект РПД, нажмите <strong>"Собрать ФОСы"</strong>, выберите нужную компетенцию и скачайте файл.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch6">
+      <div class="chapter-header">
+        <h2>6. Компетенции</h2>
+      </div>
+
+      <div class="sub-chapter" id="ch6-1">
+        <h3>Просмотр компетенций</h3>
+        <p>Перейдите во вкладку <strong>"Список компетенций"</strong> левой панели. Заполните поля: "Профиль", "Форма обучения", "Год набора" (рисунок 11).</p>
+        <div class="figure">
+          <img src="media/image11.png" alt="Компетенции" />
+          <div class="figcaption">Рисунок 11. Просмотр компетенций для дисциплин</div>
+        </div>
+      </div>
+
+      <div class="sub-chapter" id="ch6-2">
+        <h3>Загрузка компетенций</h3>
+        <p>В том же разделе нажмите <strong>"Загрузить файл"</strong> и выберите файл в диалоговом окне.</p>
+      </div>
+    </section>
+
+    <div class="footer-doc">
+      Конструктор РПД · Документация для РОП
     </div>
-  </body>
+
+  </main>
+</div>
+
+<script>
+  // ----- СВОРАЧИВАНИЕ РАЗДЕЛОВ В БОКОВОМ МЕНЮ -----
+  function toggleNavSection(headerEl) {
+    const section = headerEl.closest('.nav-section');
+    if (!section) return;
+    const sub = section.querySelector('.nav-sub');
+    const arrow = headerEl.querySelector('.arrow');
+    if (!sub) return;
+
+    if (sub.classList.contains('open')) {
+      sub.classList.remove('open');
+      if (arrow) arrow.classList.remove('open');
+    } else {
+      sub.classList.add('open');
+      if (arrow) arrow.classList.add('open');
+    }
+  }
+
+  // Инициализация стрелок (все подразделы открыты по умолчанию)
+  document.querySelectorAll('.nav-section .nav-sub.open').forEach(sub => {
+    const arrow = sub.closest('.nav-section').querySelector('.nav-header .arrow');
+    if (arrow) arrow.classList.add('open');
+  });
+
+  // ----- ПЛАВНАЯ ПРОКРУТКА С ТОЧНЫМ ПОПАДАНИЕМ В НАЧАЛО ПОДГЛАВЫ -----
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        const offset = 30;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
 </html>
